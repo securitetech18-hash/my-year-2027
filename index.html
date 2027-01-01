@@ -100,6 +100,19 @@
       <section class="section-block" id="bilan">
         <div class="section-heading"><div><div class="eyebrow">REGARDER LE CHEMIN PARCOURU</div><h2>Mon bilan mensuel</h2><p>À la fin de chaque mois, prends du recul et ajuste ton plan.</p></div></div>
         <article class="panel review-panel"><label for="reviewMonth">Mois du bilan</label><select id="reviewMonth"></select><div class="review-fields"><div><label for="reviewWins">Mes victoires</label><textarea id="reviewWins" rows="3" placeholder="Qu'est-ce que j'ai réussi ce mois-ci ?"></textarea></div><div><label for="reviewLessons">Ce que j'ai appris</label><textarea id="reviewLessons" rows="3" placeholder="Qu'est-ce que je retiens ?"></textarea></div><div><label for="reviewImprove">À améliorer le mois prochain</label><textarea id="reviewImprove" rows="3" placeholder="Quelle action concrète vais-je changer ?"></textarea></div></div><div class="save-hint" id="saveHint">Tes modifications sont enregistrées automatiquement sur cet appareil.</div></article>
+        <article class="panel archive-panel">
+          <div class="panel-heading"><div><div class="eyebrow">SAUVEGARDER & RETROUVER</div><h3>Mes archives mensuelles</h3></div><span class="section-count">2027</span></div>
+          <p class="muted">À la fin du mois, archive ton bilan. Tes objectifs annuels restent intacts et les habitudes du nouveau mois commencent naturellement à leurs nouvelles dates.</p>
+          <div class="archive-actions">
+            <button class="primary-action" id="archiveMonthBtn" type="button">✓ Clôturer & archiver ce mois</button>
+            <button class="secondary-action" id="exportMonthBtn" type="button">↓ Exporter le mois (JSON)</button>
+            <button class="secondary-action" id="printMonthBtn" type="button">▤ Télécharger en PDF</button>
+            <button class="secondary-action" id="exportBackupBtn" type="button">↓ Sauvegarde complète</button>
+            <label class="secondary-action import-label" for="importBackupInput">↑ Importer une sauvegarde</label>
+            <input id="importBackupInput" type="file" accept="application/json,.json" hidden>
+          </div>
+          <div class="archive-history"><h4>Historique des mois archivés</h4><div id="archiveHistory" class="archive-list"></div></div>
+        </article>
       </section>
       <footer class="footer">MY YEAR 2027 <span>·</span> Construire une vie dont je suis fière, un jour à la fois. <span>✦</span></footer>
     </main>
