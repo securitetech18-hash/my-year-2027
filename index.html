@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#123b75" />
+  <meta name="description" content="Mon tableau de bord personnel pour organiser et suivre mon année 2027." />
+  <title>MY YEAR 2027 — Mon tableau de bord</title>
+  <link rel="icon" href="logo (2).jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#accueil"><span class="brand-mark">M</span><span>MY YEAR <small>2027 · MY SPACE</small></span></a>
+      <div class="side-label">ESPACE PERSONNEL</div>
+      <nav class="navigation" aria-label="Navigation principale">
+        <a class="nav-link active" href="#accueil"><span>▦</span> Vue générale</a>
+        <a class="nav-link" href="#objectifs"><span>◎</span> Mes objectifs</a>
+        <a class="nav-link" href="#habitudes"><span>◷</span> Mes habitudes</a>
+        <a class="nav-link" href="#planning"><span>▤</span> Planning annuel</a>
+        <a class="nav-link" href="#cyber"><span>⌘</span> Parcours cyber</a>
+        <a class="nav-link" href="#etudes"><span>✎</span> Études</a>
+        <a class="nav-link" href="#finances"><span>◈</span> Finances</a>
+        <a class="nav-link" href="#bilan"><span>↗</span> Bilan mensuel</a>
+      </nav>
+      <div class="sidebar-quote"><span>“</span><p>La discipline d'aujourd'hui construit la liberté de demain.</p><small>UN JOUR À LA FOIS.</small></div>
+      <div class="side-bottom"><span class="status-dot"></span> Mes données sont enregistrées sur cet appareil</div>
+    </aside>
+
+    <main class="main-content" id="accueil">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu">☰</button>
+        <div class="breadcrumb">MON ESPACE <span>/</span> <b>ANNÉE 2027</b></div>
+        <div class="top-actions"><span class="today-pill" id="todayLabel">2027</span><button class="reset-link" id="exportBtn">↓ Exporter mes données</button></div>
+      </header>
+
+      <section class="welcome-row">
+        <div><div class="eyebrow">VENDREDI · NOUVEAU DÉPART</div><h1>Une année. Une vision.<br><span>Beaucoup de progrès.</span></h1><p class="welcome-text">Bienvenue dans ton espace de progression. Avance avec intention, célèbre les petites victoires et reste constante.</p></div>
+        <div class="year-card"><div class="year-card-top"><span>MON ANNÉE</span><span class="year-icon">✦</span></div><strong>2027</strong><div class="year-track"><span id="yearProgressBar"></span></div><small id="yearProgressText">0 % de l'année écoulée</small></div>
+      </section>
+
+      <section class="stats-grid" aria-label="Indicateurs de progression">
+        <article class="stat-card"><div class="stat-top"><span>Objectifs accomplis</span><span class="stat-icon blue">◎</span></div><strong id="completedGoals">0<span> / 0</span></strong><small>Objectifs validés</small><div class="mini-track"><i id="goalBar"></i></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Habitudes cochées</span><span class="stat-icon green">✓</span></div><strong id="habitCount">0</strong><small>Cases validées cette semaine</small><div class="mini-track green-track"><i id="habitBar"></i></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Heures de projets</span><span class="stat-icon purple">⌘</span></div><strong id="projectHours">0<span> h</span></strong><small>Temps de travail enregistré</small><div class="mini-track purple-track"><i id="projectBar"></i></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Jours de constance</span><span class="stat-icon orange">⚡</span></div><strong id="streakCount">0</strong><small>Jours avec au moins une habitude</small><div class="mini-track orange-track"><i id="streakBar"></i></div></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel today-panel">
+          <div class="panel-heading"><div><div class="eyebrow">PASSER À L'ACTION</div><h2>Mes priorités du jour</h2></div><span class="date-chip" id="fullDate"></span></div>
+          <p class="muted">Les petites actions répétées deviennent de grands résultats.</p>
+          <div class="task-list" id="todayTasks"></div>
+          <form class="add-task" id="taskForm"><input id="taskInput" maxlength="100" placeholder="Ajouter une priorité..." aria-label="Nouvelle priorité" required><button type="submit">＋</button></form>
+          <div class="today-footer"><span id="todayProgressText">0 tâche terminée</span><div class="progress-line"><i id="todayProgressBar"></i></div></div>
+        </article>
+        <article class="panel chart-panel">
+          <div class="panel-heading"><div><div class="eyebrow">VUE D'ENSEMBLE</div><h2>Ma progression</h2></div><span class="chart-badge">2027</span></div>
+          <p class="muted">Répartition de tes objectifs par domaine.</p>
+          <div class="chart-wrap"><canvas id="categoryChart" aria-label="Graphique de progression par catégorie"></canvas><div class="chart-center"><strong id="overallPercent">0%</strong><small>PROGRESSION</small></div></div>
+          <div class="chart-legend" id="chartLegend"></div>
+        </article>
+      </section>
+
+      <section class="section-block" id="objectifs">
+        <div class="section-heading"><div><div class="eyebrow">GARDER LE CAP</div><h2>Mes objectifs de l'année</h2><p>Découpe tes grandes ambitions en étapes concrètes.</p></div><span class="section-count" id="goalTotal">0 objectifs</span></div>
+        <div class="goal-grid" id="goalGrid"></div>
+      </section>
+
+      <section class="section-block" id="habitudes">
+        <div class="section-heading"><div><div class="eyebrow">LA RÉGULARITÉ AVANT LA PERFECTION</div><h2>Mon suivi des habitudes</h2><p>Coche chaque jour ce que tu as réellement fait. Pas de culpabilité : on reprend le lendemain.</p></div><span class="section-count" id="weekLabel">Cette semaine</span></div>
+        <article class="panel habit-panel"><div class="habit-scroll"><table class="habit-table"><thead id="habitHead"></thead><tbody id="habitBody"></tbody></table></div><div class="habit-note">Conseil : commence petit. Une habitude tenue régulièrement vaut mieux qu'un programme impossible à suivre.</div></article>
+      </section>
+
+      <section class="section-block" id="planning">
+        <div class="section-heading"><div><div class="eyebrow">12 MOIS POUR CONSTRUIRE</div><h2>Mon planning annuel</h2><p>Choisis un mois pour noter tes priorités et suivre tes étapes.</p></div></div>
+        <div class="month-grid" id="monthGrid"></div>
+        <article class="panel month-detail" id="monthDetail"><div class="panel-heading"><div><div class="eyebrow">MON CAP DU MOIS</div><h3 id="monthTitle">Janvier 2027</h3></div><span class="month-progress" id="monthProgress">0 %</span></div><textarea id="monthFocus" rows="2" placeholder="Ma priorité principale de ce mois..."></textarea><div class="month-tasks" id="monthTasks"></div><form class="add-task" id="monthTaskForm"><input id="monthTaskInput" placeholder="Ajouter une étape pour ce mois..." maxlength="100" required><button type="submit">＋</button></form></article>
+      </section>
+
+      <section class="section-block" id="cyber">
+        <div class="section-heading"><div><div class="eyebrow">CONSTRUIRE MON PROFIL TECHNIQUE</div><h2>Mon parcours cybersécurité</h2><p>Apprendre, pratiquer, documenter et montrer ce que je sais faire.</p></div></div>
+        <div class="cyber-grid" id="cyberGrid"></div>
+      </section>
+
+      <section class="section-block" id="etudes">
+        <div class="section-heading"><div><div class="eyebrow">OBJECTIF ACADÉMIQUE</div><h2>Mes études & ma remontada</h2><p>Je prépare mes évaluations avec méthode et régularité.</p></div></div>
+        <div class="content-grid study-grid"><article class="panel study-target"><span class="stat-icon blue">✎</span><div class="eyebrow">MON OBJECTIF DE MOYENNE</div><strong>18<span> / 20</span></strong><p>Comprendre en profondeur, pratiquer et réviser avant les échéances.</p><label for="currentAverage">Ma moyenne actuelle (sur 20)</label><input type="number" id="currentAverage" min="0" max="20" step="0.01" placeholder="Ex. 14.5"><small id="averageFeedback">Renseigne ta moyenne pour suivre ton évolution.</small></article><article class="panel"><div class="panel-heading"><div><div class="eyebrow">MES ACTIONS</div><h3>Routine de réussite</h3></div></div><div id="studyTasks" class="task-list"></div></article></div>
+      </section>
+
+      <section class="section-block" id="finances">
+        <div class="section-heading"><div><div class="eyebrow">GÉRER AVEC INTENTION</div><h2>Mon épargne & mes revenus</h2><p>Prévoir la connexion, les essentiels et mes futurs déplacements.</p></div></div>
+        <div class="content-grid finance-grid"><article class="panel finance-card"><div class="eyebrow">MON ÉPARGNE 2027</div><div class="money-value" id="savedDisplay">0 FCFA</div><label for="savedInput">Montant épargné (FCFA)</label><input type="number" id="savedInput" min="0" step="500" placeholder="Ex. 5000"><label for="savingGoalInput">Mon objectif d'épargne (FCFA)</label><input type="number" id="savingGoalInput" min="0" step="500" placeholder="Ex. 100000"><div class="progress-line"><i id="savingBar"></i></div><small id="savingFeedback">Chaque montant compte.</small></article><article class="panel"><div class="eyebrow">PISTES DE REVENUS</div><h3>Passer de l'idée à l'action</h3><div id="incomeTasks" class="task-list"></div></article></div>
+      </section>
+
+      <section class="section-block" id="bilan">
+        <div class="section-heading"><div><div class="eyebrow">REGARDER LE CHEMIN PARCOURU</div><h2>Mon bilan mensuel</h2><p>À la fin de chaque mois, prends du recul et ajuste ton plan.</p></div></div>
+        <article class="panel review-panel"><label for="reviewMonth">Mois du bilan</label><select id="reviewMonth"></select><div class="review-fields"><div><label for="reviewWins">Mes victoires</label><textarea id="reviewWins" rows="3" placeholder="Qu'est-ce que j'ai réussi ce mois-ci ?"></textarea></div><div><label for="reviewLessons">Ce que j'ai appris</label><textarea id="reviewLessons" rows="3" placeholder="Qu'est-ce que je retiens ?"></textarea></div><div><label for="reviewImprove">À améliorer le mois prochain</label><textarea id="reviewImprove" rows="3" placeholder="Quelle action concrète vais-je changer ?"></textarea></div></div><div class="save-hint" id="saveHint">Tes modifications sont enregistrées automatiquement sur cet appareil.</div></article>
+      </section>
+      <footer class="footer">MY YEAR 2027 <span>·</span> Construire une vie dont je suis fière, un jour à la fois. <span>✦</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
